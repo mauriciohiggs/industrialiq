@@ -196,7 +196,7 @@ function App() {
       <nav aria-label="Main navigation">{navigation.map(({ id, label, icon: Icon }) => <button key={id} className={`nav-item ${page === id ? 'active' : ''}`} aria-current={page === id ? 'page' : undefined} onClick={() => navigate(id)}><Icon size={19} /><span>{label}</span>{id === 'flashcards' && <span className="nav-count">{questions.length}</span>}{page === id && <span className="active-dot" />}</button>)}</nav>
       <div className="sidebar-divider" /><div className="nav-label">BETTER TOGETHER</div>
       <button className={`nav-item ${page === 'community' ? 'active' : ''}`} aria-current={page === 'community' ? 'page' : undefined} onClick={() => navigate('community')}><Users size={19} /><span>Community & sharing</span></button>
-      <a className="nav-item" href="https://www.docs.inductiveautomation.com/docs/8.1" target="_blank" rel="noreferrer"><BookOpen size={19} /><span>Official documentation</span><ExternalLink size={13} /></a>
+      <a className="nav-item" href="https://www.docs.inductiveautomation.com/docs/8.1" target="_blank" rel="noreferrer"><BookOpen size={19} /><span>Official docs</span><ExternalLink size={13} /></a>
       <div className="sidebar-bottom"><div className="open-source-card"><span className="sidebar-heart"><Heart size={19} /></span><h3>Made to be shared.</h3><p>Free to learn. Open to everyone.<br />Better with your contribution.</p><button onClick={() => navigate('community')}>Explore the project <ArrowRight size={15} /></button></div><div className="local-profile"><span><ShieldCheck size={20} /></span><div>Your personal study space<small>Saved on this device only</small></div><span className="local-dot" /></div></div>
     </aside>
     <div className="main-shell">
