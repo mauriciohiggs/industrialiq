@@ -37,3 +37,19 @@ Tests (67), lint and the production build all passed before any change. No conso
   mobile menu, visible focus rings, reduced-motion support, hash routing without dependencies.
 - Custom topic icons from a single icon set (lucide), no emoji.
 - Solid test coverage of the analytics, mentor, study and storage logic.
+
+## After (what changed)
+
+Screenshots in `docs/polish/after/` (same routes, plus a running practice question, a flashcard session and a 720px overview).
+
+- Overview hero now states the actual offer (113 original questions, 9 modules, local progress) and shows a real
+  card from the bank (`tags-01`) with the real spaced-repetition intervals (1 / 3 / 7 / 21 days) in place of the
+  decorative bolt. On phones the card stacks under the copy instead of being cropped.
+- Type floor raised: nothing below 11px; body captions 12.5–13px; uppercase labels kept at 11px with tighter tracking.
+- Every control measured at 390px is now at least 44px tall.
+- Mentor no longer claims a "largest gap" with zero evidence (covered by a new unit test).
+- Mentor tabs on phones fade at the edge and snap, so it is clear they scroll.
+- Docs and the public roadmap page now say 113 questions (12 to 14 per module, 41 with explicit `skillIds`), matching the bank.
+
+Not done: dark mode. The ~900 lines of CSS use hard-coded hex values; a proper dark theme needs the palette
+moved to custom properties first.

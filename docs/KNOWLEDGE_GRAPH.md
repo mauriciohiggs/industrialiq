@@ -18,8 +18,8 @@ Canonical implementation locations:
 | --- | ---: | --- |
 | Course | 1 | Ignition Core |
 | Modules | 9 | One per existing topic category |
-| Questions | 72 | Eight per module/category |
-| Flashcards | 72 views of the 72 questions | Question-derived, not separate content records |
+| Questions | 113 | 12 to 14 per module/category |
+| Flashcards | 113 views of the 113 questions | Question-derived, not separate content records |
 | Skills | 9 | Lowercase IDs derived from categories |
 | Competencies | 5 | Weighted groups of provisional skills |
 | Certification targets | 1 | `ignition-core-practice` |
@@ -122,10 +122,10 @@ Each question has:
 
 Current facts:
 
-- 72 total.
-- 8 in each of the nine categories.
-- No question currently has explicit `skillIds`.
-- The industrial adapter falls back from question category to the category-derived skill.
+- 113 total.
+- 12 to 14 in each of the nine categories.
+- 41 questions have explicit `skillIds`; the rest have none.
+- The industrial adapter falls back, for questions without `skillIds`, from question category to the category-derived skill.
 - A question response becomes assessed evidence; a flashcard rating for the same question is lower-weight self-assessment evidence.
 
 ## Modules and learning paths
@@ -142,7 +142,7 @@ These outputs are not yet represented by a single versioned `LearningPath` entit
 
 ## Flashcards
 
-Every question is reused as a flashcard. The front is the question; the back is the correct option and explanation. There is no independent card count beyond the 72 question-derived cards.
+Every question is reused as a flashcard. The front is the question; the back is the correct option and explanation. There is no independent card count beyond the 113 question-derived cards.
 
 Card progress is keyed by question ID:
 

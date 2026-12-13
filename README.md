@@ -42,7 +42,7 @@ The production site is generated in `dist`. Serve it over HTTP; do not open `ind
 ## What's included
 
 - **AI Mentor dashboard (local-first, optional provider):** an actionable overview with readiness, weak areas, recommended tasks, a seven-day study plan, skill progress, and an evidence-limited certification forecast. Template coaching is the default; an optional constrained provider may be configured. The mentor uses browser-local practice history and never presents a practice score as a pass probability.
-- **72 original questions / flashcards** across Gateway, Vision, Perspective, Tags, Security, Reporting, Historian, Transaction Groups, and Alarming.
+- **113 original questions / flashcards** across Gateway, Vision, Perspective, Tags, Security, Reporting, Historian, Transaction Groups, and Alarming.
 - **Spaced-repetition flashcards:** reveal the answer, then choose Again, Hard, Good, or Easy.
 - **Lightning review:** up to 100 available cards, with automatic answer reveal after 15 seconds. Rate your recall manually; a timeout is not silently recorded as a correct answer.
 - **Quick and category drills:** choose 10, 25, or 50 questions with immediate explanations.
