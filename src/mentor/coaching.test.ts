@@ -45,6 +45,14 @@ describe('mentor coaching', () => {
     expect(result.message).toContain('68% prepared for the Ignition Core learning path')
   })
 
+  it('does not claim a measured gap before any evidence exists', () => {
+    const result = new MentorCoachingService().template({ ...input, readiness: null, competencies: [] })
+
+    expect(result.message).not.toContain('largest gap')
+    expect(result.message).toContain('Security is a good place to set your baseline.')
+    expect(result.message).toContain('still being established')
+  })
+
   it('hydrates provider-selected actions only from supplied resources', async () => {
     const provider: CoachingProvider = {
       selectCoaching: vi.fn().mockResolvedValue({
