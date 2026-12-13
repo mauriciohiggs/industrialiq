@@ -338,7 +338,7 @@ code { font-size: .9em; background: #f0f3e9; border-radius: 3px; padding: 2px 4p
   .brand { gap: 8px; padding: 0 7px; }
   .brand > span:last-child { font-size: 20px; }
   .brand-mark { width: 31px; height: 38px; }
-  .brand small { font-size: 10.5px; letter-spacing: 1.2px; }
+  .brand small { font-size: 11px; letter-spacing: 1px; }
   .workspace-label { gap: 8px; padding: 10px 7px; font-size: 13px; }
   .workspace-label small { font-size: 12.5px; }
   .workspace-label .tiny-orbit { display: none; }
