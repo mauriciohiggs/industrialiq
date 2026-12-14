@@ -184,11 +184,11 @@ export function MentorDashboard({ progress, now, view, onViewChange, onFlashcard
 
   return <div className="page-content mentor-dashboard">
     <header className="mentor-heading">
-      <div><span className="mentor-eyebrow"><BrainCircuit size={14} /> AI MENTOR · PERSONAL LEARNING COACH</span><h2>Your next best step.</h2><p>A clear, focused path from practice to certification readiness.</p></div>
+      <div><span className="mentor-eyebrow"><BrainCircuit size={14} /> STUDY MENTOR · PERSONAL LEARNING COACH</span><h2>Your next best step.</h2><p>A clear, focused path from practice to certification readiness.</p></div>
       <div className="mentor-streak"><span><Flame size={20} fill="currentColor" /></span><div><strong>{progress.activity.length}</strong><small>days learning</small></div></div>
     </header>
 
-    <nav className="mentor-tabs" aria-label="AI mentor views">{mentorTabs.map((tab) => <button key={tab.id} className={view === tab.id ? 'active' : ''} aria-current={view === tab.id ? 'page' : undefined} onClick={() => onViewChange(tab.id)}>{tab.label}</button>)}</nav>
+    <nav className="mentor-tabs" aria-label="Study mentor views">{mentorTabs.map((tab) => <button key={tab.id} className={view === tab.id ? 'active' : ''} aria-current={view === tab.id ? 'page' : undefined} onClick={() => onViewChange(tab.id)}>{tab.label}</button>)}</nav>
 
     {view === 'overview' && <>
       <section className="mentor-overview-hero">

@@ -19,14 +19,14 @@ import './App.css'
 
 type Page = 'overview' | 'mentor' | 'flashcards' | 'practice' | 'bank' | 'analytics' | 'community'
 const navigation = [
-  { id: 'mentor', label: 'AI Mentor', icon: BrainCircuit },
+  { id: 'mentor', label: 'Study mentor', icon: BrainCircuit },
   { id: 'overview', label: 'Overview', icon: LayoutDashboard },
   { id: 'flashcards', label: 'Flashcards', icon: Layers3 },
   { id: 'practice', label: 'Practice & exams', icon: Target },
   { id: 'bank', label: 'Learning modules', icon: BookOpen },
   { id: 'analytics', label: 'My progress', icon: ChartNoAxesCombined },
 ] as const
-const titles: Record<Page, string> = { overview: 'Study dashboard', mentor: 'AI Mentor', flashcards: 'Flashcards', practice: 'Practice & exams', bank: 'Learning modules', analytics: 'My progress', community: 'The open study project' }
+const titles: Record<Page, string> = { overview: 'Study dashboard', mentor: 'Study mentor', flashcards: 'Flashcards', practice: 'Practice & exams', bank: 'Learning modules', analytics: 'My progress', community: 'The open study project' }
 const issuesUrl = 'https://github.com/mauriciohiggs/industrialiq/issues/new'
 const mentorViews: MentorView[] = ['overview', 'readiness', 'study-plan', 'skills', 'forecast']
 const pages: Page[] = ['overview', 'mentor', 'flashcards', 'practice', 'bank', 'analytics', 'community']
@@ -205,7 +205,7 @@ function App() {
         <h1 className="sr-only">{titles[page]}</h1>
         {storageError && <div className="notice error-notice" role="alert">{storageError} <button className="text-button" onClick={exportProgress}>Export data</button></div>}
         {notice && <div className="notice" role="status">{notice}<button className="icon-button" aria-label="Dismiss notification" onClick={() => setNotice('')}><X size={16} /></button></div>}
-        <section hidden={page !== 'mentor'} aria-label="AI mentor dashboard"><MentorDashboard progress={progress} now={now} view={mentorView} onViewChange={(nextView) => navigate('mentor', nextView)} onFlashcards={() => navigate('flashcards')} onPractice={startPractice} onLibrary={() => navigate('bank')} /></section>
+        <section hidden={page !== 'mentor'} aria-label="Study mentor dashboard"><MentorDashboard progress={progress} now={now} view={mentorView} onViewChange={(nextView) => navigate('mentor', nextView)} onFlashcards={() => navigate('flashcards')} onPractice={startPractice} onLibrary={() => navigate('bank')} /></section>
         <section hidden={page !== 'overview'} aria-label="Study dashboard"><Dashboard progress={progress} now={now} onFlashcards={() => navigate('flashcards')} onPractice={startPractice} onBank={() => navigate('bank')} onAnalytics={() => navigate('analytics')} /></section>
         <section hidden={page !== 'flashcards'} aria-label="Flashcards"><Flashcards key={dataVersion} progress={progress} now={now} onSave={save} /></section>
         <section hidden={page !== 'practice'} aria-label="Practice and exams"><Practice key={dataVersion} progress={progress} onSave={save} initialFilter={practiceSetup.filter} initialMode={practiceSetup.mode} filterVersion={practiceSetup.version} /></section>
