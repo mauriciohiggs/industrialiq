@@ -39,7 +39,7 @@ Each question supplies a flashcard front, correct answer, and explanation.
 
 **Why:** The initial content system avoids duplication and gives every original question an active-recall mode.
 
-**Consequence:** The 72 questions are 72 card views, not 144 distinct content items.
+**Consequence:** The 113 questions are 113 card views, not 226 distinct content items.
 
 ## D-005: Categories are content modules and provisional skills
 

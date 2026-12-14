@@ -24,11 +24,11 @@ This document records the repository state, not the target architecture.
 
 ## Content
 
-- 72 original questions.
+- 113 original questions.
 - Nine categories/modules.
 - Eight questions in each category.
 - Four choices and one original explanation per question.
-- 72 question-derived flashcards.
+- 113 question-derived flashcards.
 - Zero bundled explicit question-to-skill mappings.
 - Official reference links are external; reference text is not copied into the question bank.
 

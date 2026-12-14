@@ -6,7 +6,7 @@ This roadmap sequences verified work. It does not imply dates, external validati
 
 Keep these behaviors stable:
 
-- 72 original Ignition Core questions and question-derived flashcards
+- 113 original Ignition Core questions and question-derived flashcards
 - Spaced review, missed-question bank, quick/category/long practice, and exam exercise
 - Version 1 local progress import/export and reset
 - Progress analytics and local typed event log

@@ -155,7 +155,7 @@ Status values are `production`, `in progress`, and `planned`, as defined in [PRO
 - **Outputs:** In-memory graph consumed by diagnostic/competency/mentor systems; proposed PostgreSQL relational schema.
 - **Dependencies:** Question categories and graph model contracts.
 - **Consumers:** Diagnostic conversion, Competency Engine, Career Mapping, Mentor, Certification GPS, Adaptive Engine compatibility path.
-- **Known Issues:** No explicit question-to-skill mappings exist in the 72-question bank. Category names are provisional skills, not reviewed competencies. The SQL schema is not connected to a service or database.
+- **Known Issues:** Only 41 of the 113 questions have explicit question-to-skill mappings. Category names are provisional skills, not reviewed competencies. The SQL schema is not connected to a service or database.
 - **Future Expansion:** Curated taxonomy, immutable publication, prerequisite DAG validation, version-aware content mappings, evidence provenance, and graph migrations.
 
 ## Question Bank
@@ -169,7 +169,7 @@ Status values are `production`, `in progress`, and `planned`, as defined in [PRO
 - **Outputs:** Validated `Question[]`, filtered/searchable library, randomized quizzes, flashcard content, diagnostic question sources.
 - **Dependencies:** Category taxonomy and `Question` type.
 - **Consumers:** All learner modes, module catalog, industrial intelligence adapter, diagnostics, adaptive engine compatibility.
-- **Known Issues:** 72 questions, exactly 8 per category. None currently has explicit `skillIds`. Question IDs are treated as stable, but content is not versioned.
+- **Known Issues:** 113 questions, 12 to 14 per category. 41 have explicit `skillIds`; the rest have none. Question IDs are treated as stable, but content is not versioned.
 - **Future Expansion:** Reviewed skills/mappings, item metadata and difficulty, independent flashcard content, content versions, larger course banks, and provenance.
 
 ## Flashcard System

@@ -4,7 +4,7 @@
 
 ## Platform in one paragraph
 
-IndustrialIQ is a local-first React/TypeScript learning application. Its shipped course is Industrial Automation / Ignition Core, with 72 original questions grouped into nine modules. The browser application provides question-derived flashcards, spaced review, practice and exam exercises, progress analytics, a competency-driven mentor dashboard, certification GPS planning, and optional structured AI coaching. The current intelligence graph is derived from topic categories and is not a curated, versioned competency model. Diagnostic, adaptive-learning, and branching-simulation engines exist as tested libraries but are not connected to the UI.
+IndustrialIQ is a local-first React/TypeScript learning application. Its shipped course is Industrial Automation / Ignition Core, with 113 original questions grouped into nine modules. The browser application provides question-derived flashcards, spaced review, practice and exam exercises, progress analytics, a competency-driven mentor dashboard, certification GPS planning, and optional structured AI coaching. The current intelligence graph is derived from topic categories and is not a curated, versioned competency model. Diagnostic, adaptive-learning, and branching-simulation engines exist as tested libraries but are not connected to the UI.
 
 ## Canonical documentation
 
@@ -87,7 +87,7 @@ See [SYSTEM_REGISTRY.md](SYSTEM_REGISTRY.md) for source files, tests, inputs, ou
 
 - The platform has one active course: Ignition Core, under Industrial Automation.
 - The nine modules are generated from the nine category names in `src/data/categories.ts`.
-- All 72 questions also act as flashcards; there is no second 72-card catalog.
+- All 113 questions also act as flashcards; there is no second card catalog.
 - No bundled question currently contains an explicit `skillIds` mapping.
 - The industrial intelligence adapter therefore assigns each question's category to one provisional skill ID.
 - The active graph contains 9 skills, 5 competencies, 1 practice certification target, and 6 career paths.

@@ -208,7 +208,11 @@ function humanMessage(selection: ProviderSelection, resources: CoachingAction[])
     sentences.push(`Your strongest area is ${selection.strongestArea.name}.`)
   }
   if (selection.largestGap) {
-    sentences.push(`${selection.largestGap.name} remains your largest gap.`)
+    // Without scored evidence there is no measured gap yet, only a suggested place to start.
+    const hasEvidence = selection.readinessPercent !== null || selection.strongestArea !== null
+    sentences.push(hasEvidence
+      ? `${selection.largestGap.name} remains your largest gap.`
+      : `${selection.largestGap.name} is a good place to set your baseline.`)
   }
   for (const action of resources) {
     const unit = action.quantity === 1 ? action.resourceName : `${action.resourceName} (${action.quantity})`

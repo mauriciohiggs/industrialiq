@@ -1,4 +1,4 @@
-import { ArrowDownToLine, ArrowRight, BookOpen, Check, ChevronRight, Clock3, Flame, Layers3, LockKeyhole, Shuffle, Sparkles, Target, Zap } from 'lucide-react'
+import { ArrowDownToLine, ArrowRight, BookOpen, Check, ChevronRight, Clock3, Flame, Layers3, Shuffle, Sparkles, Target } from 'lucide-react'
 import { categories } from '../data/categories'
 import { questions } from '../data/bank'
 import { categoryStats, streak } from '../lib/study'
@@ -17,6 +17,8 @@ interface Props {
 
 export function Dashboard({ progress, now, onFlashcards, onPractice, onBank, onAnalytics }: Props) {
   const stats = categoryStats(questions, progress)
+  const sample = questions.find((question) => question.id === 'tags-01') ?? questions[0]
+  const sampleCategory = categories.find((category) => category.name === sample.category)
   const ready = questions.filter((question) => !progress.cards[question.id] || progress.cards[question.id].due <= now).length
   const studied = Object.keys(progress.cards).filter((id) => questions.some((question) => question.id === id)).length
   const days = streak(progress.activity, now)
@@ -24,9 +26,9 @@ export function Dashboard({ progress, now, onFlashcards, onPractice, onBank, onA
     .filter((category) => category.stats.total > 0).sort((a, b) => a.stats.accuracy! - b.stats.accuracy!).slice(0, 3)
   return <div className="page-content dashboard">
     <div className="welcome-line"><div><span className="eyebrow">INDUSTRIALIQ / INDUSTRIAL AUTOMATION / IGNITION CORE</span><h2>IndustrialIQ</h2><p>Start with the Ignition Core learning track.</p></div><div className="version-pill"><span /> IGNITION 8.1</div></div>
-    <section className="hero-panel">
-      <div className="hero-copy"><span className="hero-label"><span /> INDUSTRIALIQ</span><h2>Build Competence.<br /><span>Earn Certifications.</span><br />Advance Your Career.</h2><p>AI-powered competency tracking, certification preparation, and industrial workforce development.</p><p>AI and competency tracking are planned. Start today with free Ignition Core practice and spaced review.</p><div className="button-row"><button className="button lime" onClick={onFlashcards}>Study Ignition Core <ArrowRight size={18} /></button><button className="hero-secondary" onClick={() => onPractice()}>Take a quick drill <ChevronRight size={17} /></button></div><div className="hero-meta"><span><Check size={14} /> Free current track</span><span><Check size={14} /> No account needed</span><span><Check size={14} /> Open source</span></div></div>
-      <div className="hero-art" aria-hidden="true"><div className="orbit orbit-one" /><div className="orbit orbit-two" /><div className="orbit-dot dot-one" /><div className="orbit-dot dot-two" /><div className="floating-topic float-tags"><TopicIcon category="Tags" size={18} /><span>Tags</span></div><div className="floating-topic float-security"><LockKeyhole size={17} /><span>Security</span></div><div className="core-emblem"><Zap size={69} strokeWidth={1.5} fill="currentColor" /></div><div className="art-caption">LEARN. RECALL. MASTER.<span>One concept at a time.</span></div></div>
+    <section className="hero-panel" aria-labelledby="hero-heading">
+      <div className="hero-copy"><span className="hero-label"><span /> IGNITION 8.1 / FREE AND OPEN SOURCE</span><h2 id="hero-heading">Learn Ignition 8.1 with <span>{questions.length} original practice questions.</span></h2><p>Spaced-repetition flashcards, timed practice exams and a topic-by-topic progress map across {categories.length} modules, from Gateway to Alarming. Your progress stays in this browser.</p><div className="button-row"><button className="button lime" onClick={onFlashcards}>Study Ignition Core <ArrowRight size={18} /></button><button className="hero-secondary" onClick={() => onPractice()}>Take a 10-question drill <ChevronRight size={17} /></button></div><div className="hero-meta"><span><Check size={14} /> No account needed</span><span><Check size={14} /> MIT licensed</span><span><Check size={14} /> Original questions, not exam dumps</span></div></div>
+      <figure className="hero-preview"><figcaption><span className={`topic-icon ${sampleCategory?.color ?? 'teal'}`}><TopicIcon category={sample.category} size={16} /></span><span>Flashcard / {sample.category}</span><span className="preview-tag">From the bank</span></figcaption><p className="preview-question">{sample.question}</p><ol className="preview-options">{sample.options.map((option, index) => <li key={option} className={index === sample.correct ? 'correct' : undefined}><span>{String.fromCharCode(65 + index)}</span>{option}{index === sample.correct && <Check size={15} aria-label="Correct answer" />}</li>)}</ol><div className="preview-schedule" aria-label="First review intervals by rating"><span>Again<strong>1d</strong></span><span>Hard<strong>3d</strong></span><span className="good">Good<strong>7d</strong></span><span>Easy<strong>21d</strong></span></div></figure>
     </section>
     <section className="tracks-section" aria-labelledby="tracks-heading">
       <div className="section-title"><h3 id="tracks-heading">Explore learning tracks</h3></div>
